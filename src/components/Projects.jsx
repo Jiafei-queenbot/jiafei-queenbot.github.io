@@ -1,98 +1,71 @@
 import config from "../config";
-import { useGitHub } from "../hooks/useGitHub";
 import "./Projects.css";
 
-const LANGUAGE_COLORS = {
-  JavaScript: "#f1e05a",
-  TypeScript: "#3178c6",
-  Python: "#3572A5",
-  Java: "#b07219",
-  "C#": "#178600",
-  "C++": "#f34b7d",
-  Go: "#00ADD8",
-  Rust: "#dea584",
-  HTML: "#e34c26",
-  CSS: "#563d7c",
-  Shell: "#89e051",
-};
-
-export default function Projects() {
-  const { repos, loading } = useGitHub(config.githubUsername);
-  const isPlaceholder = config.githubUsername === "your-username";
+export default function Projects({ repos, loading, error }) {
+  const githubUrl = `https://github.com/${config.githubUsername}`;
+  const featured = config.featuredProject;
+  const featuredRepo = featured && repos.find((repo) => repo.name === featured.name);
+  const otherRepos = repos.filter((repo) => repo.name !== featured?.name);
 
   return (
-    <section id="projects" className="section">
+    <section id="projects" className="section" aria-labelledby="projects-title">
       <div className="container">
-        <h2 className="section-title">My Projects</h2>
-        <p className="section-subtitle">来自 GitHub 的开源项目</p>
-
-        {isPlaceholder ? (
-          <div className="placeholder-msg">
-            <div className="placeholder-icon">📂</div>
-            <p>
-              请在 <code>src/config.js</code> 中设置你的 GitHub 用户名
-            </p>
-            <p className="placeholder-hint">
-              修改 <code>githubUsername</code> 字段即可自动展示项目
-            </p>
+        <div className="section-heading">
+          <div>
+            <h2 id="projects-title">我的项目</h2>
+            <p>我在 GitHub 上公开的作品。</p>
           </div>
-        ) : loading ? (
-          <div className="projects-grid">
-            {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="project-card skeleton">
-                <div className="skeleton-line w60" />
-                <div className="skeleton-line w100" />
-                <div className="skeleton-line w80" />
-              </div>
+          <a className="text-link" href={`${githubUrl}?tab=repositories`} target="_blank" rel="noopener noreferrer">
+            所有仓库 <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        {featured && (
+          <a
+            className="featured-project"
+            href={featuredRepo?.html_url || `${githubUrl}/${featured.name}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div className="project-copy">
+              <p className="project-repo">{featured.name}</p>
+              <h3>{featured.title}</h3>
+              <p className="project-description">{featured.description}</p>
+              <ul className="project-tags" aria-label="技术栈">
+                {featured.stack.map((tech) => <li key={tech}>{tech}</li>)}
+              </ul>
+              <span className="project-cta">查看源码 <span aria-hidden="true">↗</span></span>
+            </div>
+            <div className="project-art" aria-hidden="true">
+              <span className="project-orbit" />
+              <span className="project-code">&lt;/&gt;</span>
+            </div>
+          </a>
+        )}
+
+        {otherRepos.length > 0 && (
+          <ul className="project-list">
+            {otherRepos.map((repo) => (
+              <li key={repo.id}>
+                <a href={repo.html_url} target="_blank" rel="noopener noreferrer">
+                  <div>
+                    <h3>{repo.name}</h3>
+                    {repo.description && <p>{repo.description}</p>}
+                  </div>
+                  <div className="project-meta">
+                    {repo.language && <span>{repo.language}</span>}
+                    <span aria-label={`${repo.stargazers_count} 个 Star`}>☆ {repo.stargazers_count}</span>
+                    <span aria-hidden="true">↗</span>
+                  </div>
+                </a>
+              </li>
             ))}
-          </div>
-        ) : repos.length === 0 ? (
-          <div className="placeholder-msg">
-            <p>暂无公开仓库</p>
-          </div>
-        ) : (
-          <div className="projects-grid">
-            {repos.map((repo) => (
-              <a
-                key={repo.id}
-                href={repo.html_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="project-card card"
-              >
-                <div className="project-header">
-                  <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor">
-                    <path d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 010-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 11-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z" />
-                  </svg>
-                  <h3 className="project-name">{repo.name}</h3>
-                </div>
-
-                <p className="project-desc">
-                  {repo.description || "暂无描述"}
-                </p>
-
-                <div className="project-meta">
-                  {repo.language && (
-                    <span className="project-lang">
-                      <span
-                        className="lang-dot"
-                        style={{
-                          background: LANGUAGE_COLORS[repo.language] || "#888",
-                        }}
-                      />
-                      {repo.language}
-                    </span>
-                  )}
-                  <span className="project-stars">
-                    <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
-                      <path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z" />
-                    </svg>
-                    {repo.stargazers_count}
-                  </span>
-                </div>
-              </a>
-            ))}
-          </div>
+          </ul>
+        )}
+        {!featured && otherRepos.length === 0 && (
+          <p className="empty-note" role="status">
+            {loading ? "正在读取公开仓库…" : error ? "暂时无法读取仓库，可从 GitHub 查看。" : "暂无公开仓库。"}
+          </p>
         )}
       </div>
     </section>

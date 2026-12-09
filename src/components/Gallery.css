@@ -1,188 +1,129 @@
-/* ============================================================
-   Gallery（相册）样式
-   ============================================================ */
-
 .gallery-section {
-  background: #f0f4ff;
+  background: #f6eef1;
+  border-block: 1px solid var(--line);
 }
 
-/* --- 分类筛选 --- */
-.gallery-filters {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  margin-bottom: 36px;
-}
+.gallery-filters { display: flex; flex-wrap: wrap; gap: 6px; }
 
-.filter-btn {
-  padding: 8px 22px;
-  border-radius: var(--radius-full);
-  border: 1px solid var(--border);
-  background: var(--bg-card);
-  color: var(--text-light);
-  font-size: 0.9rem;
-  font-weight: 500;
+.gallery-filters button {
+  min-height: 38px;
+  padding: 3px 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--muted);
+  font-size: .87rem;
+  font-weight: 600;
   cursor: pointer;
-  transition: color var(--transition), border-color var(--transition),
-    background var(--transition), box-shadow var(--transition);
 }
 
-.filter-btn:hover {
-  color: var(--primary);
-  border-color: var(--primary-light);
-}
+.gallery-filters button:hover { border-color: var(--berry); color: var(--berry); }
+.gallery-filters button[aria-pressed="true"] { background: var(--berry); border-color: var(--berry); color: #fff; }
 
-.filter-btn.active {
-  background: var(--gradient-main);
-  color: #fff;
-  border-color: transparent;
-  box-shadow: var(--shadow-sm);
-}
-
-/* --- 照片网格 --- */
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
+.gallery-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 
 .gallery-item {
-  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
-  aspect-ratio: 4 / 3;
-  border-radius: var(--radius);
-  cursor: pointer;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+  text-align: left;
+  cursor: zoom-in;
 }
 
-.gallery-item img {
+.gallery-item .photo-frame {
+  overflow: hidden;
+  aspect-ratio: 5 / 4;
+  background: #e9d8e1;
+}
+
+.photo-frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform var(--transition);
 }
 
-.gallery-item:hover img {
-  transform: scale(1.06);
+.gallery-item img { transition: transform .26s; }
+.gallery-item:hover img { transform: scale(1.045); }
+
+.photo-fallback {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: var(--muted);
+  background: repeating-linear-gradient(135deg, transparent 0 15px, #f9f1f550 16px 17px);
+  font-size: .83rem;
 }
 
-.gallery-item figcaption {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: 40px 16px 12px;
-  background: linear-gradient(transparent, rgba(0, 0, 0, 0.6));
-  color: #fff;
-  font-size: 0.9rem;
-  font-weight: 500;
-  opacity: 0;
-  transition: opacity var(--transition);
+.photo-caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 7px;
+  padding: 8px 11px 10px;
+  color: var(--muted);
+  font-size: .76rem;
 }
 
-.gallery-item:hover figcaption {
-  opacity: 1;
-}
+.photo-caption strong { color: var(--ink); font-size: .89rem; }
 
-/* --- 灯箱 --- */
+body:has(.lightbox[open]) { overflow: hidden; }
+
 .lightbox {
-  position: fixed;
-  inset: 0;
-  z-index: 2000;
-  background: rgba(0, 0, 0, 0.85);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  animation: gallery-fade 0.2s ease;
+  max-width: min(92vw, 1040px);
+  max-height: 92dvh;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid #c89ab2;
+  border-radius: 14px;
+  background: #2e1729;
+  color: #fff4fa;
 }
 
-.lightbox-body {
-  max-width: min(90vw, 1000px);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.lightbox-body img {
-  max-width: 100%;
-  max-height: 78vh;
-  object-fit: contain;
-  border-radius: 8px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-}
-
-.lightbox-caption {
-  color: #fff;
-  margin-top: 14px;
-  font-size: 0.95rem;
-}
+.lightbox::backdrop { background: #1e101be8; }
+.lightbox-content { position: relative; }
+.lightbox .photo-frame { min-width: min(72vw, 350px); min-height: 150px; }
+.lightbox img { max-height: 75dvh; object-fit: contain; }
+.lightbox .photo-fallback { min-height: 200px; color: #fff4fa; }
 
 .lightbox-close,
-.lightbox-prev,
-.lightbox-next {
-  position: absolute;
-  border: none;
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-full);
-  background: rgba(255, 255, 255, 0.12);
+.lightbox-controls button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid #bfa1b6;
+  border-radius: 50%;
+  background: #3c2136;
   color: #fff;
-  font-size: 1.6rem;
-  line-height: 1;
+  font-size: 1.25rem;
   cursor: pointer;
+}
+
+.lightbox-close { position: absolute; z-index: 1; top: 10px; right: 10px; }
+.lightbox button:hover { background: var(--berry); }
+.lightbox button:focus-visible { outline-color: #fff; }
+
+.lightbox-toolbar {
   display: flex;
   align-items: center;
-  justify-content: center;
-  transition: background var(--transition);
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px 8px 16px;
+  min-height: 56px;
+  font-size: .9rem;
 }
 
-.lightbox-close:hover,
-.lightbox-prev:hover,
-.lightbox-next:hover {
-  background: rgba(255, 255, 255, 0.28);
-}
+.lightbox-controls { display: flex; gap: 7px; }
 
-.lightbox-close {
-  top: 24px;
-  right: 24px;
-}
-
-.lightbox-prev {
-  left: 24px;
-  top: 50%;
-  transform: translateY(-50%);
-}
-
-.lightbox-next {
-  right: 24px;
-  top: 50%;
-  transform: translateY(-50%);
-}
-
-@keyframes gallery-fade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-/* --- 响应式 --- */
-@media (max-width: 900px) {
-  .gallery-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 560px) {
-  .gallery-grid {
-    grid-template-columns: 1fr;
-  }
-  .lightbox-prev {
-    left: 8px;
-  }
-  .lightbox-next {
-    right: 8px;
-  }
+@media (max-width: 760px) {
+  .gallery-heading { align-items: start; }
+  .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 }

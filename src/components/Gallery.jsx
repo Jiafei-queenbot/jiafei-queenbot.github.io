@@ -1,150 +1,124 @@
-import { useState, useEffect, useMemo, useCallback } from "react";
+import { useEffect, useRef, useState } from "react";
 import config from "../config";
 import "./Gallery.css";
 
 const UNCATEGORIZED = "未分类";
+const EMPTY_PHOTOS = [];
 
-export default function Gallery() {
-  const { photos = [], title = "我的相册", subtitle = "记录生活的美好瞬间" } =
-    config.gallery || {};
-
-  // 从照片中自动提取分类（保持出现顺序）
-  const categories = useMemo(() => {
-    const seen = [];
-    photos.forEach((p) => {
-      const c = p.category || UNCATEGORIZED;
-      if (!seen.includes(c)) seen.push(c);
-    });
-    return seen;
-  }, [photos]);
-
-  const [active, setActive] = useState("all");
-  const [lightboxIndex, setLightboxIndex] = useState(null);
-
-  const filtered = useMemo(
-    () =>
-      active === "all"
-        ? photos
-        : photos.filter((p) => (p.category || UNCATEGORIZED) === active),
-    [active, photos]
-  );
-
-  const close = useCallback(() => setLightboxIndex(null), []);
-  const step = useCallback(
-    (dir) => {
-      setLightboxIndex((i) => {
-        if (i === null || filtered.length === 0) return i;
-        return (i + dir + filtered.length) % filtered.length;
-      });
-    },
-    [filtered.length]
-  );
-
-  // 灯箱键盘操作：Esc 关闭、← → 切换
-  useEffect(() => {
-    if (lightboxIndex === null) return;
-    const onKey = (e) => {
-      if (e.key === "Escape") close();
-      else if (e.key === "ArrowLeft") step(-1);
-      else if (e.key === "ArrowRight") step(1);
-    };
-    window.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-    };
-  }, [lightboxIndex, close, step]);
-
-  if (photos.length === 0) {
-    return (
-      <section id="gallery" className="section gallery-section">
-        <div className="container">
-          <h2 className="section-title">{title}</h2>
-          <p className="placeholder-msg">
-            还没有照片，去 <code>src/config.js</code> 的 <code>gallery.photos</code> 里添加吧
-          </p>
-        </div>
-      </section>
-    );
-  }
-
-  const current = lightboxIndex === null ? null : filtered[lightboxIndex];
+function Photo({ photo, lazy = false }) {
+  const [failed, setFailed] = useState(false);
 
   return (
-    <section id="gallery" className="section gallery-section">
+    <div className="photo-frame">
+      {failed ? (
+        <span className="photo-fallback">图片暂不可用</span>
+      ) : (
+        <img
+          src={photo.src}
+          alt={photo.title || "相册照片"}
+          loading={lazy ? "lazy" : "eager"}
+          decoding="async"
+          onError={() => setFailed(true)}
+        />
+      )}
+    </div>
+  );
+}
+
+export default function Gallery() {
+  const { photos = EMPTY_PHOTOS, title = "我的相册", subtitle } = config.gallery || {};
+  const [category, setCategory] = useState(null);
+  const [photoIndex, setPhotoIndex] = useState(null);
+  const dialog = useRef(null);
+  const categories = [...new Set(photos.map((photo) => photo.category || UNCATEGORIZED))];
+  const filtered = category === null
+    ? photos
+    : photos.filter((photo) => (photo.category || UNCATEGORIZED) === category);
+  const current = photoIndex === null ? null : filtered[photoIndex];
+  const isOpen = Boolean(current);
+  const allSamples = photos.length > 0 && photos.every((photo) => photo.sample);
+
+  useEffect(() => {
+    if (isOpen && !dialog.current.open) dialog.current.showModal();
+  }, [isOpen]);
+
+  function step(offset) {
+    setPhotoIndex((index) => (index + offset + filtered.length) % filtered.length);
+  }
+
+  function onDialogKeyDown(event) {
+    if (filtered.length < 2) return;
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      step(event.key === "ArrowLeft" ? -1 : 1);
+    }
+  }
+
+  return (
+    <section id="gallery" className="section gallery-section" aria-labelledby="gallery-title">
       <div className="container">
-        <h2 className="section-title">{title}</h2>
-        <p className="section-subtitle">{subtitle}</p>
-
-        {/* 分类筛选 */}
-        {categories.length > 0 && (
-          <div className="gallery-filters">
-            <button
-              className={`filter-btn${active === "all" ? " active" : ""}`}
-              onClick={() => setActive("all")}
-            >
-              全部
-            </button>
-            {categories.map((c) => (
-              <button
-                key={c}
-                className={`filter-btn${active === c ? " active" : ""}`}
-                onClick={() => setActive(c)}
-              >
-                {c}
-              </button>
-            ))}
+        <div className="section-heading gallery-heading">
+          <div>
+            <h2 id="gallery-title">{title}</h2>
+            {subtitle && <p>{subtitle}{allSamples && " · 示例照片"}</p>}
           </div>
-        )}
-
-        {/* 照片网格 */}
-        <div className="gallery-grid">
-          {filtered.map((photo, i) => (
-            <figure
-              key={`${photo.src}-${i}`}
-              className="gallery-item card"
-              onClick={() => setLightboxIndex(i)}
-            >
-              <img src={photo.src} alt={photo.title || "照片"} loading="lazy" />
-              {photo.title && <figcaption>{photo.title}</figcaption>}
-            </figure>
-          ))}
+          {categories.length > 0 && (
+            <div className="gallery-filters" role="group" aria-label="筛选相册">
+              <button type="button" aria-pressed={category === null} onClick={() => setCategory(null)}>全部</button>
+              {categories.map((name) => (
+                <button type="button" key={name} aria-pressed={category === name} onClick={() => setCategory(name)}>
+                  {name}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
+
+        {filtered.length > 0 ? (
+          <ul className="gallery-grid">
+            {filtered.map((photo, index) => (
+              <li key={`${photo.src}-${index}`}>
+                <button type="button" className="gallery-item" onClick={() => setPhotoIndex(index)}>
+                  <Photo key={photo.src} photo={photo} lazy />
+                  <span className="photo-caption">
+                    <strong>{photo.title || "相册照片"}</strong>
+                    <span>{photo.category || UNCATEGORIZED}{photo.sample && !allSamples && " · 示例"}</span>
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="empty-note">相册里还没有照片。</p>
+        )}
       </div>
 
-      {/* 灯箱 */}
-      {current && (
-        <div className="lightbox" onClick={close} role="dialog" aria-modal="true">
-          <button className="lightbox-close" onClick={close} aria-label="关闭">
-            &times;
-          </button>
-          <button
-            className="lightbox-prev"
-            onClick={(e) => {
-              e.stopPropagation();
-              step(-1);
-            }}
-            aria-label="上一张"
-          >
-            &lsaquo;
-          </button>
-          <div className="lightbox-body" onClick={(e) => e.stopPropagation()}>
-            <img src={current.src} alt={current.title || "照片"} />
-            {current.title && <p className="lightbox-caption">{current.title}</p>}
+      <dialog
+        ref={dialog}
+        className="lightbox"
+        aria-label={current?.title || "相册照片"}
+        onClose={() => setPhotoIndex(null)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) dialog.current.close();
+        }}
+        onKeyDown={onDialogKeyDown}
+      >
+        {current && (
+          <div className="lightbox-content">
+            <button type="button" className="lightbox-close" aria-label="关闭照片" onClick={() => dialog.current.close()}>×</button>
+            <Photo key={current.src} photo={current} />
+            <div className="lightbox-toolbar">
+              <span aria-live="polite">{current.title || "相册照片"} · {photoIndex + 1}/{filtered.length}</span>
+              {filtered.length > 1 && (
+                <div className="lightbox-controls">
+                  <button type="button" aria-label="上一张" onClick={() => step(-1)}>←</button>
+                  <button type="button" aria-label="下一张" onClick={() => step(1)}>→</button>
+                </div>
+              )}
+            </div>
           </div>
-          <button
-            className="lightbox-next"
-            onClick={(e) => {
-              e.stopPropagation();
-              step(1);
-            }}
-            aria-label="下一张"
-          >
-            &rsaquo;
-          </button>
-        </div>
-      )}
+        )}
+      </dialog>
     </section>
   );
 }

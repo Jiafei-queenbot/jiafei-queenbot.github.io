@@ -1,78 +1,47 @@
+import { useState } from "react";
 import config from "../config";
-import { useGitHub } from "../hooks/useGitHub";
 import "./Hero.css";
 
-export default function Hero() {
-  const { profile, loading } = useGitHub(config.githubUsername);
+export default function Hero({ profile }) {
+  const [failedAvatar, setFailedAvatar] = useState(null);
+  const avatar = profile?.avatar_url || config.avatarUrl;
 
   return (
-    <section id="home" className="hero-section">
-      <div className="container hero-content">
-        {/* 头像 */}
-        <div className="hero-avatar-wrapper">
-          <div className="hero-avatar-ring">
-            <img
-              src={
-                profile?.avatar_url ||
-                `https://ui-avatars.com/api/?name=${config.name}&size=200&background=667eea&color=fff&bold=true`
-              }
-              alt={config.name}
-              className="hero-avatar"
-            />
-          </div>
-        </div>
-
-        {/* 姓名 & 简介 */}
-        <h1 className="hero-name">{config.name}</h1>
+    <section id="home" className="hero-section container" aria-labelledby="hero-title">
+      <div className="hero-content">
         <p className="hero-title">{config.title}</p>
+        <h1 id="hero-title">{config.name}<span aria-hidden="true">.</span></h1>
         <p className="hero-bio">{config.bio}</p>
-
-        {/* 技能标签 */}
-        <div className="hero-skills">
-          {config.skills.map((skill) => (
-            <span key={skill} className="skill-tag">
-              {skill}
-            </span>
-          ))}
+        <ul className="hero-interests" aria-label="兴趣">
+          {config.skills.map((skill) => <li key={skill}>{skill}</li>)}
+        </ul>
+        <div className="hero-actions">
+          <a className="button button-primary" href="#projects">
+            看看我的项目 <span aria-hidden="true">↓</span>
+          </a>
+          <a className="button button-outline" href={`https://github.com/${config.githubUsername}`} target="_blank" rel="noopener noreferrer">
+            GitHub <span aria-hidden="true">↗</span>
+          </a>
         </div>
-
-        {/* GitHub 统计卡片 */}
-        {profile && (
-          <div className="hero-stats">
-            <div className="stat-card">
-              <span className="stat-number">{profile.public_repos}</span>
-              <span className="stat-label">Repos</span>
-            </div>
-            <div className="stat-card">
-              <span className="stat-number">{profile.followers}</span>
-              <span className="stat-label">Followers</span>
-            </div>
-            <div className="stat-card">
-              <span className="stat-number">{profile.following}</span>
-              <span className="stat-label">Following</span>
-            </div>
-          </div>
-        )}
-
-        {/* CTA */}
-        <a
-          href={`https://github.com/${config.githubUsername}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="hero-cta"
-        >
-          View My GitHub
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M9 18l6-6-6-6" />
-          </svg>
-        </a>
       </div>
 
-      {/* 背景装饰 */}
-      <div className="hero-bg-decor">
-        <div className="decor-circle c1" />
-        <div className="decor-circle c2" />
-        <div className="decor-circle c3" />
+      <div className="portrait-panel">
+        <figure className="portrait">
+          <div className="portrait-image">
+            {avatar && failedAvatar !== avatar ? (
+              <img
+                src={avatar}
+                alt={`${config.name} 的 GitHub 头像`}
+                width="512"
+                height="512"
+                onError={() => setFailedAvatar(avatar)}
+              />
+            ) : (
+              <span className="portrait-initial" aria-hidden="true">{config.name[0]}</span>
+            )}
+          </div>
+          <figcaption>@{config.githubUsername}</figcaption>
+        </figure>
       </div>
     </section>
   );

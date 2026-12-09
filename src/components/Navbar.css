@@ -1,81 +1,54 @@
 .navbar {
-  position: fixed;
+  position: sticky;
+  z-index: 5;
   top: 0;
-  left: 0;
-  right: 0;
-  z-index: 1000;
-  padding: 16px 0;
-  transition: all 0.3s ease;
-}
-
-.navbar.scrolled {
-  background: var(--bg-glass);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.6);
-  padding: 10px 0;
-  box-shadow: var(--shadow-sm);
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
 }
 
 .navbar-inner {
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
+  min-height: 70px;
+  gap: 12px;
 }
 
 .nav-logo {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
-  font-size: 1.2rem;
+  gap: 9px;
+  font-size: 1.13rem;
   font-weight: 700;
-  color: var(--text);
 }
 
-.logo-dot {
+.logo-mark {
+  display: grid;
+  place-items: center;
   width: 32px;
   height: 32px;
-  border-radius: var(--radius-full);
-  background: var(--gradient-main);
+  border-radius: 50%;
+  background: var(--berry);
+  color: #fff;
+  font: italic 1.4rem/1 var(--display);
+  padding-right: 3px;
 }
 
 .nav-links {
-  list-style: none;
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: clamp(9px, 3vw, 33px);
+  color: var(--muted);
+  font-size: .92rem;
+  font-weight: 600;
 }
 
-.nav-links a {
-  font-size: 0.95rem;
-  font-weight: 500;
-  color: var(--text-light);
-  transition: color var(--transition);
-}
+.nav-links a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+.nav-links a:hover { color: var(--berry); }
+.nav-external { padding-left: 22px; border-left: 1px solid var(--line); }
 
-.nav-links a:hover {
-  color: var(--primary);
-}
-
-.nav-github-btn {
-  padding: 8px 20px;
-  border-radius: var(--radius-full);
-  background: var(--gradient-main);
-  color: #fff !important;
-  font-weight: 600 !important;
-  transition: opacity var(--transition), transform var(--transition) !important;
-}
-
-.nav-github-btn:hover {
-  opacity: 0.9;
-  transform: scale(1.04);
-}
-
-@media (max-width: 640px) {
-  .nav-links {
-    gap: 16px;
-  }
-  .nav-links a {
-    font-size: 0.85rem;
-  }
+@media (max-width: 590px) {
+  .navbar-inner { min-height: 60px; }
+  .nav-links { gap: 14px; }
+  .nav-external { display: none; }
 }

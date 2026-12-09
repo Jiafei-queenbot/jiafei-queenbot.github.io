@@ -2,61 +2,49 @@ import { useContributions } from "../hooks/useGitHub";
 import config from "../config";
 import "./Heatmap.css";
 
-const MONTHS = ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"];
+const dateLabel = new Intl.DateTimeFormat("zh-CN", {
+  month: "numeric",
+  day: "numeric",
+  timeZone: "UTC",
+});
 
-export default function Heatmap() {
-  const { weeks, totalContributions } = useContributions(config.githubUsername);
-  const isPlaceholder = config.githubUsername === "your-username";
-
-  if (isPlaceholder) return null;
-
-  if (weeks.length === 0) {
-    return (
-      <section className="section heatmap-section">
-        <div className="container">
-          <h2 className="section-title">Contributions</h2>
-          <p className="section-subtitle">GitHub 贡献日历</p>
-          <p className="placeholder-msg">配置 GitHub 用户名后自动展示</p>
-        </div>
-      </section>
-    );
-  }
+export default function Heatmap({ profile }) {
+  const { days, total, status } = useContributions(config.githubUsername);
+  if (!config.githubUsername || config.githubUsername === "your-username") return null;
 
   return (
-    <section className="section heatmap-section">
-      <div className="container">
-        <h2 className="section-title">Contributions</h2>
-        <p className="section-subtitle">
-          过去一年共 {totalContributions} 次贡献
-        </p>
-
-        <div className="heatmap-wrapper">
-          <div className="heatmap-grid">
-            {weeks.map((week, wi) => (
-              <div key={wi} className="heatmap-week">
-                {week.map((day, di) => (
-                  <div
-                    key={di}
-                    className={`heatmap-day level-${day.level}`}
-                    title={`${day.date}: ${day.count} contributions`}
-                  />
-                ))}
-              </div>
+    <section className="activity-panel" aria-labelledby="activity-title">
+      <h2 id="activity-title">GitHub 动态</h2>
+      {status === "ready" ? (
+        <>
+          <p>近 30 天记录了 {total} 次公开活动</p>
+          <div className="activity-graph" aria-hidden="true">
+            {days.map(({ date, count }) => (
+              <span
+                key={date}
+                className={`activity-day activity-level-${Math.min(count, 4)}`}
+                title={`${dateLabel.format(new Date(date))} · ${count} 次活动`}
+              />
             ))}
           </div>
-
-          {/* 图例 */}
-          <div className="heatmap-legend">
-            <span>Less</span>
-            <span className="legend-dot level-0" />
-            <span className="legend-dot level-1" />
-            <span className="legend-dot level-2" />
-            <span className="legend-dot level-3" />
-            <span className="legend-dot level-4" />
-            <span>More</span>
+          <div className="activity-range" aria-hidden="true">
+            <span>{dateLabel.format(new Date(days[0].date))}</span>
+            <span>{dateLabel.format(new Date(days.at(-1).date))}</span>
           </div>
-        </div>
-      </div>
+        </>
+      ) : (
+        <p role="status">{status === "loading" ? "正在读取公开动态…" : "暂时无法读取公开动态。"}</p>
+      )}
+      {Number.isInteger(profile?.public_repos) && (
+        <dl className="activity-stats">
+          <div><dt>公开仓库</dt><dd>{profile.public_repos}</dd></div>
+          <div><dt>关注者</dt><dd>{profile.followers}</dd></div>
+          <div><dt>正在关注</dt><dd>{profile.following}</dd></div>
+        </dl>
+      )}
+      <a className="text-link" href={`https://github.com/${config.githubUsername}`} target="_blank" rel="noopener noreferrer">
+        查看 GitHub 主页 <span aria-hidden="true">↗</span>
+      </a>
     </section>
   );
 }
