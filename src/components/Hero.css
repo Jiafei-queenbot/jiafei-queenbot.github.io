@@ -71,9 +71,9 @@
 .hero-section h1 {
   width: fit-content;
   max-width: 100%;
-  margin: .08em 0 .12em;
+  margin: .08em 0 .025em;
   margin-inline-start: -.12em;
-  padding-inline: .12em .05em;
+  padding: 0 .05em .16em .12em;
   color: #f5e9c8;
   font: 400 clamp(4.65rem, 11.75vw, 10.7rem)/.97 var(--display);
   letter-spacing: -.028em;
