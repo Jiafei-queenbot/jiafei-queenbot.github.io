@@ -36,7 +36,7 @@ export default function Projects({ repos, loading, error }) {
               </ul>
               <span className="project-cta">查看源码 <span aria-hidden="true">↗</span></span>
             </div>
-            <div className="project-art" aria-hidden="true">
+            <div className="project-art ornate-frame" aria-hidden="true">
               <img src="/art/rlyeh-archive.webp" alt="" width="1200" height="800" loading="lazy" decoding="async" />
               <span className="project-code">&lt;/&gt;</span>
             </div>

@@ -20,8 +20,8 @@
   align-items: center;
   gap: 11px;
   color: var(--gold);
-  font: 700 1.16rem/1 var(--display);
-  letter-spacing: .11em;
+  font: 400 1.55rem/1 var(--display);
+  letter-spacing: .055em;
 }
 
 .logo-mark {
@@ -58,7 +58,7 @@
 }
 
 @media (max-width: 350px) {
-  .nav-logo { gap: 7px; font-size: .99rem; }
+  .nav-logo { gap: 7px; font-size: 1.29rem; }
   .logo-mark { width: 28px; height: 28px; }
   .nav-links { font-size: .83rem; }
 }

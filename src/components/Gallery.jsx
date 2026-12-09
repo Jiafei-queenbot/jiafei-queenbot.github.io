@@ -9,7 +9,7 @@ function Photo({ photo, lazy = false }) {
   const [failed, setFailed] = useState(false);
 
   return (
-    <div className="photo-frame">
+    <div className="photo-frame ornate-frame">
       {failed ? (
         <span className="photo-fallback">图片暂不可用</span>
       ) : (

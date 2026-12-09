@@ -30,7 +30,7 @@ export default function Hero({ profile }) {
           </div>
         </div>
 
-        <figure className="portrait">
+        <figure className="portrait ornate-frame">
           <div className="portrait-image">
             {avatar && failedAvatar !== avatar ? (
               <img

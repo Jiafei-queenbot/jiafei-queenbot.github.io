@@ -1,4 +1,19 @@
-@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap");
+
+/* Local display fonts. License files accompany the WOFF2 files in public/fonts. */
+@font-face {
+  font-family: "IM Fell English SC";
+  src: url("/fonts/im-fell-english-sc.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Ma Shan Zheng";
+  src: url("/fonts/ma-shan-zheng-headings.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
 
 :root {
   color-scheme: dark;
@@ -11,8 +26,8 @@
   --verdigris: #a0d1bd;
   --line: #536448;
   --quiet-line: #31483c;
-  --display: "Cinzel", "Georgia", serif;
-  --heading: "Songti SC", "Noto Serif CJK SC", "SimSun", "Microsoft YaHei", serif;
+  --display: "IM Fell English SC", Georgia, serif;
+  --heading: "IM Fell English SC", "Ma Shan Zheng", "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
   --body: "DM Sans", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
 }
 
@@ -61,8 +76,10 @@ button { font: inherit; color: inherit; }
 
 .section-heading h2,
 .site-details h2 {
-  font: 700 clamp(1.8rem, 3.6vw, 2.68rem)/1.25 var(--heading);
-  letter-spacing: .07em;
+  color: var(--gold);
+  font: 400 clamp(2.05rem, 4.1vw, 3.22rem)/1.2 var(--heading);
+  letter-spacing: .045em;
+  text-shadow: 0 2px #070f0a;
 }
 
 .section-heading h2::before {
@@ -116,6 +133,26 @@ button { font: inherit; color: inherit; }
 .button-primary:hover { box-shadow: inset 0 0 0 2px #835f2b, 0 0 25px #d2b97744; }
 .button-outline { border-color: #91a193; background: #0a1818d9; color: var(--ink); }
 .button-outline:hover { background: #19382e; border-color: var(--verdigris); }
+
+.ornate-frame {
+  position: relative;
+  isolation: isolate;
+}
+
+.ornate-frame::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+  border: var(--frame-size, 34px) solid transparent;
+  border-image: url("/art/abyssal-frame.webp") 27% var(--frame-repeat, stretch);
+  filter: drop-shadow(0 2px 2px #0109069e);
+}
+
+@media (forced-colors: active) {
+  .ornate-frame::after { display: none; }
+}
 
 .occult-eye {
   display: inline-grid;
