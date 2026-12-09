@@ -5,27 +5,29 @@ import Gallery from "./components/Gallery";
 import Heatmap from "./components/Heatmap";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import config from "./config";
+import { useGitHub } from "./hooks/useGitHub";
 import "./App.css";
 
-function App() {
+export default function App() {
+  const { profile, repos, loading, error } = useGitHub(config.githubUsername);
+
   return (
     <>
+      <a className="skip-link" href="#main">跳到主要内容</a>
       <Navbar />
-      <main>
-        <Hero />
-        <div className="section-divider">
-          <svg viewBox="0 0 1440 60" fill="none" preserveAspectRatio="none">
-            <path d="M0 30C240 0 480 60 720 30 960 0 1200 60 1440 30V60H0V30Z" fill="currentColor" />
-          </svg>
-        </div>
-        <Projects />
+      <main id="main" tabIndex={-1}>
+        <Hero profile={profile} />
+        <Projects repos={repos} loading={loading} error={error} />
         <Gallery />
-        <Heatmap />
-        <Contact />
+        <div className="site-details-wrap">
+          <div className="container site-details">
+            <Heatmap profile={profile} />
+            <Contact />
+          </div>
+        </div>
       </main>
       <Footer />
     </>
   );
 }
-
-export default App;

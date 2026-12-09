@@ -1,40 +1,27 @@
-import { useState, useEffect } from "react";
 import config from "../config";
 import "./Navbar.css";
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   return (
-    <nav className={`navbar${scrolled ? " scrolled" : ""}`}>
+    <header className="navbar">
       <div className="navbar-inner container">
-        <a href="#" className="nav-logo">
-          <span className="logo-dot" />
+        <a href="#home" className="nav-logo pixel-label">
+          <span className="logo-mark" aria-hidden="true"><span className="pixel-cthulhu" /></span>
           {config.name}
         </a>
-        <ul className="nav-links">
-          <li><a href="#home">首页</a></li>
-          <li><a href="#projects">项目</a></li>
-          <li><a href="#gallery">相册</a></li>
-          <li><a href="#contact">联系方式</a></li>
-          <li>
-            <a
-              href={`https://github.com/${config.githubUsername}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="nav-github-btn"
-            >
-              GitHub
-            </a>
-          </li>
-        </ul>
+        <nav aria-label="主导航">
+          <ul className="nav-links">
+            <li><a href="#projects">项目档案</a></li>
+            <li><a href="#gallery">相册</a></li>
+            <li><a href="#contact">联系</a></li>
+            <li className="nav-external pixel-label">
+              <a href={`https://github.com/${config.githubUsername}`} target="_blank" rel="noopener noreferrer">
+                GitHub <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
       </div>
-    </nav>
+    </header>
   );
 }

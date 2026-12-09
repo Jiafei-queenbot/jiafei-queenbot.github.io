@@ -5,19 +5,8 @@ export default function Footer() {
   return (
     <footer className="footer">
       <div className="container footer-inner">
-        <p className="footer-text">
-          &copy; {new Date().getFullYear()} {config.footer.copyright}. Built with {config.footer.builtWith}.
-        </p>
-        <p className="footer-small">
-          Hosted on{" "}
-          <a
-            href={`https://github.com/${config.githubUsername}`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            GitHub Pages
-          </a>
-        </p>
+        <p><span className="occult-eye" aria-hidden="true" /> © {new Date().getFullYear()} {config.footer.copyright} · {config.footer.builtWith}</p>
+        <a className="text-link" href="#home">回到顶部 <span aria-hidden="true">↑</span></a>
       </div>
     </footer>
   );

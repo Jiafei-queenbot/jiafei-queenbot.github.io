@@ -9,10 +9,18 @@ const config = {
 
   // 个人信息
   name: "Jiafei",
+  avatarUrl: "https://avatars.githubusercontent.com/u/275430102?v=4",
   title: "开发者 / 开源爱好者",
   bio: "热爱技术，专注于构建优雅的软件解决方案。",
 
-  // 技能标签
+  featuredProject: {
+    name: "jiafei-queenbot.github.io",
+    title: "个人网站",
+    description: "在一个地方收录我的项目、GitHub 动态和生活相册。",
+    stack: ["React", "Vite", "GitHub Pages"],
+  },
+
+  // 兴趣标签
   skills: [
     "小女孩",
     "周阴婷",
@@ -40,16 +48,16 @@ const config = {
     title: "我的相册",
     subtitle: "记录生活的每一个瞬间",
     photos: [
-      { src: "https://picsum.photos/seed/queen1/900/600", title: "山野晨光", category: "风景" },
-      { src: "https://picsum.photos/seed/queen2/800/1000", title: "午后咖啡", category: "日常" },
-      { src: "https://picsum.photos/seed/queen3/900/600", title: "城市天际线", category: "风景" },
-      { src: "https://picsum.photos/seed/queen4/800/800", title: "甜点时刻", category: "美食" },
-      { src: "https://picsum.photos/seed/queen5/900/600", title: "街角", category: "日常" },
-      { src: "https://picsum.photos/seed/queen6/800/1000", title: "海边的风", category: "风景" },
-      { src: "https://picsum.photos/seed/queen7/900/600", title: "深夜食堂", category: "美食" },
-      { src: "https://picsum.photos/seed/queen8/800/800", title: "一束花", category: "日常" },
+      { src: "https://picsum.photos/seed/queen1/900/600", title: "山野晨光", category: "风景", sample: true },
+      { src: "https://picsum.photos/seed/queen2/800/1000", title: "午后咖啡", category: "日常", sample: true },
+      { src: "https://picsum.photos/seed/queen3/900/600", title: "城市天际线", category: "风景", sample: true },
+      { src: "https://picsum.photos/seed/queen4/800/800", title: "甜点时刻", category: "美食", sample: true },
+      { src: "https://picsum.photos/seed/queen5/900/600", title: "街角", category: "日常", sample: true },
+      { src: "https://picsum.photos/seed/queen6/800/1000", title: "海边的风", category: "风景", sample: true },
+      { src: "https://picsum.photos/seed/queen7/900/600", title: "深夜食堂", category: "美食", sample: true },
+      { src: "https://picsum.photos/seed/queen8/800/800", title: "一束花", category: "日常", sample: true },
       // 本地图片示例（把图片放到 public/albums/ 后取消注释即可）：
-      // { src: "/albums/example.jpg", title: "本地照片", category: "日常" },
+      // { src: "/albums/example.jpg", title: "本地照片", category: "日常", sample: true },
     ],
   },
 

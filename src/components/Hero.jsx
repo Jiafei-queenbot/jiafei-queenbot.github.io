@@ -1,78 +1,55 @@
+import { useState } from "react";
 import config from "../config";
-import { useGitHub } from "../hooks/useGitHub";
 import "./Hero.css";
 
-export default function Hero() {
-  const { profile, loading } = useGitHub(config.githubUsername);
+export default function Hero({ profile }) {
+  const [failedAvatar, setFailedAvatar] = useState(null);
+  const avatar = config.avatarUrl || profile?.avatar_url;
 
   return (
-    <section id="home" className="hero-section">
-      <div className="container hero-content">
-        {/* 头像 */}
-        <div className="hero-avatar-wrapper">
-          <div className="hero-avatar-ring">
-            <img
-              src={
-                profile?.avatar_url ||
-                `https://ui-avatars.com/api/?name=${config.name}&size=200&background=667eea&color=fff&bold=true`
-              }
-              alt={config.name}
-              className="hero-avatar"
-            />
-          </div>
+    <section id="home" className="hero-section" aria-labelledby="hero-title">
+      <div className="hero-scene" aria-hidden="true">
+        <img src="/art/cthulhu-rlyeh.webp" alt="" width="1536" height="1024" />
+        <div className="hero-signal">
+          <img src="/art/cthulhu-pixel-signal.webp" alt="" fetchPriority="high" width="768" height="512" />
         </div>
-
-        {/* 姓名 & 简介 */}
-        <h1 className="hero-name">{config.name}</h1>
-        <p className="hero-title">{config.title}</p>
-        <p className="hero-bio">{config.bio}</p>
-
-        {/* 技能标签 */}
-        <div className="hero-skills">
-          {config.skills.map((skill) => (
-            <span key={skill} className="skill-tag">
-              {skill}
-            </span>
-          ))}
-        </div>
-
-        {/* GitHub 统计卡片 */}
-        {profile && (
-          <div className="hero-stats">
-            <div className="stat-card">
-              <span className="stat-number">{profile.public_repos}</span>
-              <span className="stat-label">Repos</span>
-            </div>
-            <div className="stat-card">
-              <span className="stat-number">{profile.followers}</span>
-              <span className="stat-label">Followers</span>
-            </div>
-            <div className="stat-card">
-              <span className="stat-number">{profile.following}</span>
-              <span className="stat-label">Following</span>
-            </div>
-          </div>
-        )}
-
-        {/* CTA */}
-        <a
-          href={`https://github.com/${config.githubUsername}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="hero-cta"
-        >
-          View My GitHub
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M9 18l6-6-6-6" />
-          </svg>
-        </a>
       </div>
+      <div className="hero-display-corners" aria-hidden="true" />
+      <div className="hero-inner container">
+        <div className="hero-content">
+          <p className="hero-kicker"><span aria-hidden="true" className="occult-eye" /> 深海档案</p>
+          <h1 id="hero-title">{config.name}</h1>
+          <p className="hero-title">{config.title}</p>
+          <p className="hero-bio">{config.bio}</p>
+          <ul className="hero-interests" aria-label="兴趣">
+            {config.skills.map((skill) => <li key={skill}>{skill}</li>)}
+          </ul>
+          <div className="hero-actions">
+            <a className="button button-primary" href="#projects">
+              潜入项目档案 <span aria-hidden="true">↓</span>
+            </a>
+            <a className="button button-outline hero-terminal-link pixel-label" href={`https://github.com/${config.githubUsername}`} target="_blank" rel="noopener noreferrer">
+              <span className="pixel-indicator" aria-hidden="true" /> GitHub <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
 
-      {/* 背景装饰 */}
-      <div className="hero-bg-decor">
-        <div className="decor-circle c1" />
-        <div className="decor-circle c2" />
-        <div className="decor-circle c3" />
+        <figure className="portrait ornate-frame">
+          <div className="portrait-image">
+            {avatar && failedAvatar !== avatar ? (
+              <img
+                src={avatar}
+                alt={`${config.name} 的 GitHub 头像`}
+                width="192"
+                height="192"
+                onError={() => setFailedAvatar(avatar)}
+              />
+            ) : (
+              <span className="portrait-initial" aria-hidden="true">{config.name[0]}</span>
+            )}
+          </div>
+          <figcaption className="pixel-label">@{config.githubUsername}</figcaption>
+        </figure>
       </div>
     </section>
   );

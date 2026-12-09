@@ -1,145 +1,209 @@
-/* ============================================================
-   全局样式 & CSS 变量
-   清新明亮风格
-   ============================================================ */
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap");
 
-/* --- CSS Variables --- */
+/* Local display fonts. License files accompany the WOFF2 files in public/fonts. */
+@font-face {
+  font-family: "IM Fell English SC";
+  src: url("/fonts/im-fell-english-sc.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Ma Shan Zheng";
+  src: url("/fonts/ma-shan-zheng-headings.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Pixelify Sans";
+  src: url("/fonts/pixelify-sans.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
-  /* 主色调 */
-  --primary: #4A90D9;
-  --primary-light: #7AB4F0;
-  --primary-dark: #3570B0;
-
-  /* 强调色 */
-  --accent: #FF6B6B;
-  --accent-light: #FF8E8E;
-
-  /* 渐变 */
-  --gradient-main: linear-gradient(135deg, #667eea, #764ba2);
-  --gradient-warm: linear-gradient(135deg, #f093fb, #f5576c);
-  --gradient-fresh: linear-gradient(135deg, #4facfe, #00f2fe);
-  --gradient-sunset: linear-gradient(135deg, #fa709a, #fee140);
-
-  /* 背景 */
-  --bg: #fafbfc;
-  --bg-card: #ffffff;
-  --bg-glass: rgba(255, 255, 255, 0.72);
-
-  /* 文字 */
-  --text: #2d3748;
-  --text-light: #718096;
-  --text-lighter: #a0aec0;
-
-  /* 边框 / 阴影 */
-  --border: #e2e8f0;
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
-  --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.12);
-
-  /* 圆角 */
-  --radius-sm: 8px;
-  --radius: 16px;
-  --radius-lg: 24px;
-  --radius-full: 9999px;
-
-  /* 过渡 */
-  --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  color-scheme: dark;
+  --night: #080f11;
+  --deep: #0b1818;
+  --panel: #10201f;
+  --ink: #ede6d2;
+  --muted: #b6c4b7;
+  --gold: #e0c98b;
+  --verdigris: #a0d1bd;
+  --phosphor: #a8e7be;
+  --terminal: #0a1c17;
+  --line: #536448;
+  --quiet-line: #31483c;
+  --display: "IM Fell English SC", Georgia, serif;
+  --pixel: "Pixelify Sans", "Courier New", monospace;
+  --heading: "IM Fell English SC", "Ma Shan Zheng", "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
+  --body: "DM Sans", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
 }
 
-/* --- Reset --- */
-*,
-*::before,
-*::after {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+*, *::before, *::after { box-sizing: border-box; }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  scroll-padding-top: 94px;
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
-    "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
-  color: var(--text);
-  background: var(--bg);
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  background: var(--night);
+  color: var(--ink);
+  font: 400 1rem/1.65 var(--body);
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+h1, h2, h3, p, figure { margin: 0; }
+ul { list-style: none; margin: 0; padding: 0; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; }
+
+:where(a, button):focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
 }
 
-img {
-  max-width: 100%;
-  display: block;
-}
-
-#root {
-  overflow-x: hidden;
-}
-
-/* --- Utility --- */
 .container {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 0 24px;
+  width: min(1160px, calc(100% - clamp(36px, 9vw, 120px)));
+  margin-inline: auto;
 }
 
-.section {
-  padding: 100px 0;
+.section { padding-block: clamp(54px, 7.3vw, 98px); }
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  margin-bottom: 28px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--quiet-line);
 }
 
-.section-title {
-  font-size: 2rem;
-  font-weight: 800;
-  text-align: center;
-  margin-bottom: 12px;
-  background: var(--gradient-main);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.section-heading h2,
+.site-details h2 {
+  color: var(--gold);
+  font: 400 clamp(2.05rem, 4.1vw, 3.22rem)/1.2 var(--heading);
+  letter-spacing: .045em;
+  text-shadow: 0 2px #070f0a;
 }
 
-.section-subtitle {
-  text-align: center;
-  color: var(--text-light);
-  font-size: 1.05rem;
-  margin-bottom: 48px;
+.section-heading h2::before {
+  content: "";
+  display: inline-block;
+  width: .38em;
+  height: .38em;
+  margin: 0 .45em .1em .11em;
+  border: 1px solid var(--gold);
+  transform: rotate(45deg);
 }
 
-/* --- Glass effect --- */
-.glass {
-  background: var(--bg-glass);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+.section-heading p, .empty-note {
+  margin-top: 8px;
+  color: var(--muted);
 }
 
-/* --- Card --- */
-.card {
-  background: var(--bg-card);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  transition: transform var(--transition), box-shadow var(--transition);
+.text-link {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 8px;
+  color: var(--gold);
+  font-size: .91rem;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
-.card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-lg);
+.text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .7rem;
+  min-height: 49px;
+  padding-inline: 16px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  font-size: .94rem;
+  font-weight: 700;
+  transition: background-color .2s, border-color .2s, box-shadow .2s;
 }
 
-/* --- Responsive --- */
-@media (max-width: 768px) {
-  .section {
-    padding: 60px 0;
-  }
-  .section-title {
-    font-size: 1.6rem;
+.button-primary {
+  background: linear-gradient(135deg, #ecd69c, #c6a967);
+  color: #152019;
+  box-shadow: inset 0 0 0 2px #b9905466;
+}
+
+.button-primary:hover { box-shadow: inset 0 0 0 2px #835f2b, 0 0 25px #d2b97744; }
+.button-outline { border-color: #91a193; background: #0a1818d9; color: var(--ink); }
+.button-outline:hover { background: #19382e; border-color: var(--verdigris); }
+
+.pixel-label {
+  font-family: var(--pixel);
+  font-weight: 400;
+  letter-spacing: .045em;
+}
+
+.pixel-indicator {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  flex: none;
+  background: currentColor;
+  box-shadow: 0 0 8px #9df0ba6b;
+}
+
+.ornate-frame {
+  position: relative;
+  isolation: isolate;
+}
+
+.ornate-frame::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+  border: var(--frame-size, 34px) solid transparent;
+  border-image: url("/art/abyssal-frame.webp") 27% var(--frame-repeat, stretch);
+  filter: drop-shadow(0 2px 2px #0109069e);
+}
+
+@media (forced-colors: active) {
+  .ornate-frame::after { display: none; }
+}
+
+.occult-eye {
+  display: inline-grid;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+  flex: none;
+  border: 1px solid currentColor;
+  border-radius: 70% 5% 70% 5%;
+  transform: rotate(45deg);
+  color: var(--gold);
+}
+
+.occult-eye::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 7px #d0b16e8a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0s !important;
+    animation: none !important;
   }
 }
