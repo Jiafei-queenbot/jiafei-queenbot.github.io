@@ -28,17 +28,17 @@ export default function Projects({ repos, loading, error }) {
             rel="noopener noreferrer"
           >
             <div className="project-copy">
-              <p className="project-repo">{featured.name}</p>
+              <p className="project-repo pixel-label">{featured.name}</p>
               <h3>{featured.title}</h3>
               <p className="project-description">{featured.description}</p>
-              <ul className="project-tags" aria-label="技术栈">
+              <ul className="project-tags pixel-label" aria-label="技术栈">
                 {featured.stack.map((tech) => <li key={tech}>{tech}</li>)}
               </ul>
               <span className="project-cta">查看源码 <span aria-hidden="true">↗</span></span>
             </div>
             <div className="project-art ornate-frame" aria-hidden="true">
               <img src="/art/rlyeh-archive.webp" alt="" width="1200" height="800" loading="lazy" decoding="async" />
-              <span className="project-code">&lt;/&gt;</span>
+              <span className="project-code pixel-label">&lt;/&gt;</span>
             </div>
           </a>
         )}

@@ -20,8 +20,9 @@
   align-items: center;
   gap: 11px;
   color: var(--gold);
-  font: 400 1.55rem/1 var(--display);
-  letter-spacing: .055em;
+  font-size: 1.43rem;
+  line-height: 1;
+  letter-spacing: .065em;
 }
 
 .logo-mark {
@@ -30,13 +31,26 @@
   width: 35px;
   height: 35px;
   border: 1px solid #a48d54;
-  border-radius: 50%;
-  background: radial-gradient(circle, #30422b, #111e18 72%);
-  box-shadow: inset 0 0 0 3px #0f1914;
+  background: #112820;
+  box-shadow: inset 0 0 0 3px #0b1612, 2px 2px #426b4b;
 }
 
-.logo-mark .occult-eye { width: 13px; height: 13px; }
-.logo-mark .occult-eye::after { width: 4px; height: 4px; }
+.pixel-cthulhu {
+  width: 2px;
+  aspect-ratio: 1;
+  margin: 0 20px 16px 0;
+  color: var(--phosphor);
+  box-shadow:
+    8px 0, 10px 0, 12px 0,
+    6px 2px, 8px 2px, 10px 2px, 12px 2px, 14px 2px,
+    4px 4px, 6px 4px, 8px 4px, 10px 4px, 12px 4px, 14px 4px, 16px 4px,
+    2px 6px, 4px 6px, 6px 6px, 10px 6px, 14px 6px, 16px 6px, 18px 6px,
+    0 8px, 2px 8px, 6px 8px, 8px 8px, 10px 8px, 12px 8px, 14px 8px, 18px 8px, 20px 8px,
+    4px 10px, 8px 10px, 10px 10px, 12px 10px, 16px 10px,
+    2px 12px, 6px 12px, 10px 12px, 14px 12px, 18px 12px,
+    4px 14px, 6px 14px, 10px 14px, 14px 14px, 16px 14px,
+    4px 16px, 8px 16px, 12px 16px, 16px 16px;
+}
 
 .nav-links {
   display: flex;
@@ -49,7 +63,7 @@
 
 .nav-links a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
 .nav-links a:hover { color: var(--gold); }
-.nav-external { padding-left: 22px; border-left: 1px solid var(--line); }
+.nav-external { padding-left: 22px; border-left: 1px solid var(--line); color: var(--phosphor); font-size: 1rem; }
 
 @media (max-width: 590px) {
   .navbar-inner { min-height: 60px; }

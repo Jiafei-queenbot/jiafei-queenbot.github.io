@@ -108,7 +108,7 @@ export default function Gallery() {
             <button type="button" className="lightbox-close" aria-label="关闭照片" onClick={() => dialog.current.close()}>×</button>
             <Photo key={current.src} photo={current} />
             <div className="lightbox-toolbar">
-              <span aria-live="polite">{current.title || "相册照片"} · {photoIndex + 1}/{filtered.length}</span>
+              <span aria-live="polite">{current.title || "相册照片"} · <span className="lightbox-count pixel-label">{photoIndex + 1}/{filtered.length}</span></span>
               {filtered.length > 1 && (
                 <div className="lightbox-controls">
                   <button type="button" aria-label="上一张" onClick={() => step(-1)}>←</button>

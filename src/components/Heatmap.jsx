@@ -14,7 +14,7 @@ export default function Heatmap({ profile }) {
 
   return (
     <section className="activity-panel" aria-labelledby="activity-title">
-      <h2 id="activity-title">GitHub 动态</h2>
+      <h2 id="activity-title"><span className="pixel-label">GitHub</span> 动态</h2>
       {status === "ready" ? (
         <>
           <p>近 30 天记录了 {total} 次公开活动</p>
@@ -27,7 +27,7 @@ export default function Heatmap({ profile }) {
               />
             ))}
           </div>
-          <div className="activity-range" aria-hidden="true">
+          <div className="activity-range pixel-label" aria-hidden="true">
             <span>{dateLabel.format(new Date(days[0].date))}</span>
             <span>{dateLabel.format(new Date(days.at(-1).date))}</span>
           </div>

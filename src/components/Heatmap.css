@@ -1,3 +1,8 @@
+.activity-panel h2 .pixel-label {
+  color: var(--phosphor);
+  text-shadow: 0 0 14px #87e5aa54, 2px 2px #0a261b;
+}
+
 .activity-panel > p {
   margin-top: 10px;
   color: var(--muted);
@@ -10,6 +15,10 @@
   gap: clamp(3px, .6vw, 6px);
   margin-top: 17px;
   max-width: 430px;
+  padding: 8px;
+  border: 1px solid #587a60;
+  box-shadow: 3px 3px #0a1712;
+  background: var(--terminal);
 }
 
 .activity-day {
@@ -18,18 +27,18 @@
   border: 1px solid #4b6852;
 }
 
-.activity-level-1 { background: #487555; border-color: #6c9271; }
+.activity-level-1 { background: #487555; border-color: #83c397; box-shadow: inset 0 0 0 2px #57996c; }
 .activity-level-2 { background: #68a078; border-color: #6c9b79; }
-.activity-level-3 { background: #94cba3; border-color: #94cba3; }
-.activity-level-4 { background: #dec48b; border-color: #f0d99f; }
+.activity-level-3 { background: #94cba3; border-color: #bbebc5; box-shadow: 0 0 8px #a8e7be51; }
+.activity-level-4 { background: #dec48b; border-color: #f0d99f; box-shadow: 0 0 8px #f0d99f62; }
 
 .activity-range {
   display: flex;
   justify-content: space-between;
   max-width: 430px;
   margin-top: 6px;
-  font-size: .75rem;
-  color: var(--muted);
+  font-size: .86rem;
+  color: var(--phosphor);
 }
 
 .activity-stats {

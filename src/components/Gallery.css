@@ -21,7 +21,12 @@
 }
 
 .gallery-filters button:hover { border-color: var(--gold); color: var(--gold); }
-.gallery-filters button[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: #132219; }
+.gallery-filters button[aria-pressed="true"] {
+  background: var(--phosphor);
+  border-color: var(--phosphor);
+  color: #132219;
+  box-shadow: 3px 3px #477454;
+}
 .gallery-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; }
 
 .gallery-item {
@@ -81,6 +86,15 @@
 }
 
 .photo-caption strong { color: var(--gold); font: 400 1.24rem/1.16 var(--heading); }
+
+.photo-caption > span {
+  padding: 0 4px;
+  border-left: 2px solid #5eaa82;
+  background: var(--terminal);
+  color: var(--phosphor);
+}
+
+.lightbox-count { color: var(--phosphor); font-size: 1.05rem; }
 
 body:has(.lightbox[open]) { overflow: hidden; }
 

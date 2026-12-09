@@ -27,7 +27,7 @@
 
 .project-copy { align-self: center; padding: clamp(26px, 4.7vw, 58px); }
 .project-copy h3 { margin-top: 7px; color: var(--gold); font: 400 clamp(2rem, 4.1vw, 3rem)/1.22 var(--heading); }
-.project-repo { color: var(--verdigris); font-size: .87rem; font-weight: 700; overflow-wrap: anywhere; }
+.project-repo { color: var(--phosphor); font-size: 1rem; overflow-wrap: anywhere; }
 .project-description { margin-top: 12px; color: var(--muted); }
 
 .project-tags {
@@ -39,11 +39,11 @@
 
 .project-tags li {
   padding: 3px 8px;
-  border: 1px solid #55715b;
-  background: #254031;
-  color: #e0eadc;
-  font-size: .78rem;
-  font-weight: 600;
+  border: 1px solid #4f8566;
+  box-shadow: 2px 2px #163327;
+  background: var(--terminal);
+  color: var(--phosphor);
+  font-size: .88rem;
 }
 
 .project-cta {
@@ -91,12 +91,11 @@
   width: 53px;
   aspect-ratio: 1;
   place-items: center;
-  border: 1px solid var(--gold);
-  border-radius: 50%;
-  background: #09211de6;
-  color: var(--gold);
-  font: 600 1rem/1 var(--display);
-  box-shadow: 0 0 0 4px #0c1d18a3;
+  border: 2px solid #79cba1;
+  background: repeating-linear-gradient(0deg, #0d261d 0 2px, #1c3e2b 2px 3px);
+  color: var(--phosphor);
+  font-size: 1.38rem;
+  box-shadow: 3px 3px #091812, inset 0 0 14px #78bf9a3d;
 }
 
 .project-list { margin-top: 16px; }
