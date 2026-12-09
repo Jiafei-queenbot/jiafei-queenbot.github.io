@@ -11,7 +11,7 @@
   overflow-wrap: anywhere;
 }
 
-.contact-list a:hover { color: var(--berry); }
+.contact-list a:hover { color: var(--gold); }
 .contact-list strong { color: var(--ink); }
 .contact-list span { font-size: .83rem; }
-.contact-list span:last-child { margin-left: auto; color: var(--berry); }
+.contact-list span:last-child { margin-left: auto; color: var(--gold); }

@@ -14,15 +14,14 @@
 
 .activity-day {
   aspect-ratio: 1;
-  border-radius: 3px;
-  background: #f3e8ed;
-  border: 1px solid #e7d6e1;
+  background: #1d3529;
+  border: 1px solid #4b6852;
 }
 
-.activity-level-1 { background: #e8bfd4; border-color: #e8bfd4; }
-.activity-level-2 { background: #c976a2; border-color: #c976a2; }
-.activity-level-3 { background: #a23f71; border-color: #a23f71; }
-.activity-level-4 { background: #702145; border-color: #702145; }
+.activity-level-1 { background: #487555; border-color: #6c9271; }
+.activity-level-2 { background: #68a078; border-color: #6c9b79; }
+.activity-level-3 { background: #94cba3; border-color: #94cba3; }
+.activity-level-4 { background: #dec48b; border-color: #f0d99f; }
 
 .activity-range {
   display: flex;

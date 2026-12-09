@@ -78,7 +78,7 @@ export default function Gallery() {
           <ul className="gallery-grid">
             {filtered.map((photo, index) => (
               <li key={`${photo.src}-${index}`}>
-                <button type="button" className="gallery-item" onClick={() => setPhotoIndex(index)}>
+                <button type="button" className="gallery-item" aria-label={`查看${photo.title || "相册照片"}`} onClick={() => setPhotoIndex(index)}>
                   <Photo key={photo.src} photo={photo} lazy />
                   <span className="photo-caption">
                     <strong>{photo.title || "相册照片"}</strong>

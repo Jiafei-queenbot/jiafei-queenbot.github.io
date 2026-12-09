@@ -4,36 +4,40 @@ import "./Hero.css";
 
 export default function Hero({ profile }) {
   const [failedAvatar, setFailedAvatar] = useState(null);
-  const avatar = profile?.avatar_url || config.avatarUrl;
+  const avatar = config.avatarUrl || profile?.avatar_url;
 
   return (
-    <section id="home" className="hero-section container" aria-labelledby="hero-title">
-      <div className="hero-content">
-        <p className="hero-title">{config.title}</p>
-        <h1 id="hero-title">{config.name}<span aria-hidden="true">.</span></h1>
-        <p className="hero-bio">{config.bio}</p>
-        <ul className="hero-interests" aria-label="兴趣">
-          {config.skills.map((skill) => <li key={skill}>{skill}</li>)}
-        </ul>
-        <div className="hero-actions">
-          <a className="button button-primary" href="#projects">
-            看看我的项目 <span aria-hidden="true">↓</span>
-          </a>
-          <a className="button button-outline" href={`https://github.com/${config.githubUsername}`} target="_blank" rel="noopener noreferrer">
-            GitHub <span aria-hidden="true">↗</span>
-          </a>
-        </div>
+    <section id="home" className="hero-section" aria-labelledby="hero-title">
+      <div className="hero-scene" aria-hidden="true">
+        <img src="/art/cthulhu-rlyeh.webp" alt="" fetchPriority="high" width="1536" height="1024" />
       </div>
+      <div className="hero-inner container">
+        <div className="hero-content">
+          <p className="hero-kicker"><span aria-hidden="true" className="occult-eye" /> 深海档案</p>
+          <h1 id="hero-title">{config.name}</h1>
+          <p className="hero-title">{config.title}</p>
+          <p className="hero-bio">{config.bio}</p>
+          <ul className="hero-interests" aria-label="兴趣">
+            {config.skills.map((skill) => <li key={skill}>{skill}</li>)}
+          </ul>
+          <div className="hero-actions">
+            <a className="button button-primary" href="#projects">
+              潜入项目档案 <span aria-hidden="true">↓</span>
+            </a>
+            <a className="button button-outline" href={`https://github.com/${config.githubUsername}`} target="_blank" rel="noopener noreferrer">
+              GitHub <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
 
-      <div className="portrait-panel">
         <figure className="portrait">
           <div className="portrait-image">
             {avatar && failedAvatar !== avatar ? (
               <img
                 src={avatar}
                 alt={`${config.name} 的 GitHub 头像`}
-                width="512"
-                height="512"
+                width="192"
+                height="192"
                 onError={() => setFailedAvatar(avatar)}
               />
             ) : (

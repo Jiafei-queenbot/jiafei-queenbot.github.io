@@ -20,9 +20,11 @@ export default function App() {
         <Hero profile={profile} />
         <Projects repos={repos} loading={loading} error={error} />
         <Gallery />
-        <div className="container site-details">
-          <Heatmap profile={profile} />
-          <Contact />
+        <div className="site-details-wrap">
+          <div className="container site-details">
+            <Heatmap profile={profile} />
+            <Contact />
+          </div>
         </div>
       </main>
       <Footer />

@@ -12,7 +12,7 @@ export default function Projects({ repos, loading, error }) {
       <div className="container">
         <div className="section-heading">
           <div>
-            <h2 id="projects-title">我的项目</h2>
+            <h2 id="projects-title">项目档案</h2>
             <p>我在 GitHub 上公开的作品。</p>
           </div>
           <a className="text-link" href={`${githubUrl}?tab=repositories`} target="_blank" rel="noopener noreferrer">
@@ -37,7 +37,7 @@ export default function Projects({ repos, loading, error }) {
               <span className="project-cta">查看源码 <span aria-hidden="true">↗</span></span>
             </div>
             <div className="project-art" aria-hidden="true">
-              <span className="project-orbit" />
+              <img src="/art/rlyeh-archive.webp" alt="" width="1200" height="800" loading="lazy" decoding="async" />
               <span className="project-code">&lt;/&gt;</span>
             </div>
           </a>
